@@ -1,0 +1,26 @@
+{{ define "chat.html" }}{{ template "base" . }}{{ end }}
+
+{{ define "content" }}
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ .UI.nav_chat }}</h2>
+    <span class="badge-crimson">{{ if .LLM.Configured }}{{ .LLM.Model }}{{ else }}AI not configured{{ end }}</span>
+  </div>
+
+  {{ if not .LLM.Configured }}
+    <p><strong>AI not configured</strong> — {{ .UI.chat_not_configured }}</p>
+  {{ end }}
+
+  <form method="post" action="/chat">
+    <div class="form-field">
+      <label for="prompt">{{ .UI.chat_prompt_label }}</label>
+      <textarea id="prompt" name="prompt" rows="3" {{ if not .LLM.Configured }}disabled{{ end }}>{{ .PromptInput }}</textarea>
+    </div>
+    <button class="btn" type="submit" {{ if not .LLM.Configured }}disabled{{ end }}>{{ .UI.chat_send_btn }}</button>
+  </form>
+
+  {{ if .ReplyOutput }}
+  <div class="reply-box">{{ .ReplyOutput }}</div>
+  {{ end }}
+</section>
+{{ end }}

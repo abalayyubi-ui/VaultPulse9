@@ -1,0 +1,51 @@
+{{ define "index.html" }}{{ template "base" . }}{{ end }}
+
+{{ define "content" }}
+<div class="grid-2">
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">{{ .UI.pulse_graphic_title }}</h2>
+      <span class="badge-crimson">LIVE SVG</span>
+    </div>
+    <svg class="telemetry-svg" viewBox="0 0 600 140" width="600" height="140" role="img" aria-label="Pulse Telemetry Waveform">
+      <line x1="0" y1="35" x2="600" y2="35" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+      <line x1="0" y1="70" x2="600" y2="70" stroke="rgba(255,255,255,0.16)" stroke-width="1"></line>
+      <line x1="0" y1="105" x2="600" y2="105" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+      <path id="pulse-waveform-path" d="M 0 70 L 600 70" fill="none" stroke="#dc2638" stroke-width="2.5"></path>
+    </svg>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">{{ .UI.console_title }}</h2>
+      <button id="run-probe-btn" class="btn" type="button">{{ .UI.probe_btn }}</button>
+    </div>
+    <div id="live-console" class="console-feed" aria-live="polite"></div>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ .UI.monitors_title }}</h2>
+  </div>
+  <div class="toolbar">
+    <button class="btn active" type="button" data-filter="all">{{ .UI.filter_all }}</button>
+    <button class="btn" type="button" data-filter="optimal">{{ .UI.filter_optimal }}</button>
+    <button class="btn" type="button" data-filter="elevated">{{ .UI.filter_elevated }}</button>
+  </div>
+  <div id="pulse-monitors" class="monitors-grid">
+    {{ range .Monitors }}
+    <article class="monitor-card {{ if ge .LoadPct 45 }}high-load{{ end }}" data-health="{{ .Health }}" data-load="{{ .LoadPct }}">
+      <div class="monitor-top">
+        <span class="monitor-name">{{ if eq $.Lang "en" }}{{ .NameEN }}{{ else }}{{ .NameTR }}{{ end }}</span>
+        <span class="monitor-health">{{ .Health }}</span>
+      </div>
+      <div class="monitor-meta">{{ .ID }} · {{ .Latency }} · {{ .LoadPct }}%</div>
+      <div class="meter-track">
+        <div class="meter-fill" style="width: {{ .LoadPct }}%;"></div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

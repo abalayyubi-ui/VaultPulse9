@@ -1,0 +1,34 @@
+{{ define "app.html" }}{{ template "base" . }}{{ end }}
+
+{{ define "content" }}
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ .UI.nav_app }}</h2>
+    <span class="badge-crimson">PRESENCE ONLY</span>
+  </div>
+  <p>{{ .UI.app_secret_notice }}</p>
+
+  <table class="env-table">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Presence</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .EnvItems }}
+      <tr>
+        <td><code>{{ .Key }}</code></td>
+        <td>
+          {{ if eq .Status "SET" }}
+            <span class="status-set">SET</span>
+          {{ else }}
+            <span class="status-unset">UNSET</span>
+          {{ end }}
+        </td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</section>
+{{ end }}
